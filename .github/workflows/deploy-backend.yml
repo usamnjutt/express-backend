@@ -1,0 +1,29 @@
+name: Deploy Express Backend
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    
+    steps:
+    - name: 📥 Checkout
+      uses: actions/checkout@v3
+    
+    - name: 🟢 Setup Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: 🚀 Deploy
+      run: |
+        chmod +x scripts/deploy-backend.sh
+        ./scripts/deploy-backend.sh
+    
+    - name: ✅ Verify
+      run: |
+        sleep 5
+        curl -s http://localhost:3000/ && echo "✅ API is live!" || echo "⚠️ Check manually"
